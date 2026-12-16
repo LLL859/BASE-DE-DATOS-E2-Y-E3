@@ -1,0 +1,72 @@
+CREATE TABLE Autores (
+    id_autor INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    nacionalidad VARCHAR(50),
+    fecha_nacimiento DATE
+);
+
+CREATE TABLE Libros (
+  id_libros INT PRIMARY KEY,
+  titulo VARCHAR(20) NOT NULL,
+  genero VARCHAR(50) NOT NULL,
+  editorial VARCHAR(30) NOT NULL,
+  año_publicacion DATE,
+  Stock VARCHAR(40)
+);
+
+CREATE TABLE Clase (
+  id_clases INT PRIMARY KEY AUTO_INCREMENT,
+  año DATE,
+  division VARCHAR(40) NOT NULL,
+  turno DATE,
+  especialidades VARCHAR(255)
+);
+
+
+CREATE TABLE Alumnos (
+  id_alumnos INT PRIMARY KEY,
+  id_clase INT,
+  nombre VARCHAR(50) not null,
+  apellido VARCHAR(50) not null,
+  DNI VARCHAR(30) not null,
+  fecha_nacimiento
+   FOREIGN KEY (id_clase) REFERENCES clase_table(id_clase)
+);
+
+CREATE TABLE Socios(
+  id_socio int PRIMARY key,
+  FOREIGN KEY (id_alumnos) REFERENCES Alumnos_table(id_alumnos)
+  fecha_alta date,
+  estado VARCHAR(10) not null
+);
+
+CREATE TABLE Prestamos(
+  id_prestamo int PRIMARY key,
+  FOREIGN KEY (id_socio) REFERENCES Socios_table(id_socio),
+  fecha_prestamo date,
+  fecha_devolucion DATE,
+);
+
+ALTER TABLE Alumnos
+ADD email VARCHAR(50) UNIQUE;
+
+INSERT INTO Socios (id_Socio, Nombre, Apellido, Clase)
+VALUES (101, 'Juan', 'Torres', '4to 1ra');
+
+UPDATE Libros
+SET Genero = 'Ciencia Ficción'
+WHERE ID_Libro = 25;
+
+DELETE FROM Prestamos
+WHERE ID_Prestamo = 203;
+
+SELECT L.titulo,
+       P.fecha_prestamo,
+       S.apellido
+FROM Prestamos P
+INNER JOIN Socios S
+    ON P.id_socio = S.id_socio
+INNER JOIN Libros L
+    ON P.id_Libro = L.id_Libro
+WHERE P.fecha_devolucion IS NULL;
